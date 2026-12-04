@@ -6,6 +6,7 @@ website:
   title: "CBL Analytics Blog"
   description: "Data science, AI development, and financial analytics insights"
   site-url: https://blog.cblanalytics.com
+  favicon: icon.svg
   google-analytics: "G-TH2XZ1593T"
   
   navbar:
