@@ -7,6 +7,8 @@ website:
   description: "Data science, AI development, and financial analytics insights"
   site-url: https://blog.cblanalytics.com
   favicon: icon.svg
+  open-graph: true
+  twitter-card: true
   google-analytics: "G-TH2XZ1593T"
   
   navbar:
