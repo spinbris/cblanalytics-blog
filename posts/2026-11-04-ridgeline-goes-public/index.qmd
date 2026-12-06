@@ -14,8 +14,11 @@ draft: false
 
 *Tropic Ridge Wind Farm is fictional. The method is real.*
 
-Until fairly recently, most capital projects set contingency as a percentage someone was comfortable
-with. Most now quantify risk, but in my experience cost risk is often priced in one spreadsheet and schedule risk in another, and the two are added at the end. However, they are linked, so they should be priced together.
+*Updated 6 December 2026: corrected how much delay float absorbs on Tropic Ridge, said plainly what the headline contingency does and does not cover, and added the new dashboard pages.*
+
+Contingency used to be set as a percentage someone was comfortable with. Quantified risk analysis is now common, but cost risk is often priced in one model and schedule risk in another, and the two are added at the end. They are linked: a risk that delays the work usually costs money too, so they should be priced together.
+
+Integrated cost and schedule risk tools that do this have existed for years. They tend to be expensive and closed, and are often run once at bid stage and then put away. Ridgeline aims at the other end: the method and code are open, the register stays in the Excel the team already uses, and the same engine runs every month through delivery.
 
 Ridgeline is the engine I built to do this: it tells a project how much contingency to hold for the risks on its register, and when it is likely to finish, at the confidence it chooses. The model is the tool. The analysis is the work, and that is what CBL Analytics offers: running the analysis upfront or month by month, reviewing a register, or training a team in the method and then leaving them to run it, with support when they need it.
 
@@ -32,8 +35,6 @@ register and a 176-activity construction schedule. Ridgeline runs it 100,000 tim
 fires or does not, the schedule is re-solved to see what the delays do to the finish date, and the
 cost and the delay are added up together.
 
-<!-- IMG SLOT: the cost contingency S-curve (outturn docs/showcase/figs/wind_cost_s_curve.png) -->
-
 The answer, at P80 (four chances in five that it is enough):
 
 | | P80 | Share of $120M capex |
@@ -42,15 +43,24 @@ The answer, at P80 (four chances in five that it is enough):
 | Schedule risk (99.9 working days of delay, at $35k a day) | $3.50M | 2.9% |
 | Contingency, cost and schedule together | $14.34M | 11.9% |
 
-Adding the cost P80 and the schedule P80 gives $14.46M. As a general rule the P80 of a total is
-lower than the sum of the P80s, because the worst cost outcomes and the worst delays do not all land
+For readers working to Australian Government guidance, which reports P50 and P90: the same total
+is $10.21M at P50 and $16.57M at P90.
+
+This is the contingency for the events on the register. It does not cover uncertainty in the base
+estimate itself, such as quantities and rates moving within their normal range. That is priced
+separately in the owner view below, and on Tropic Ridge it takes the P80 amount above base from
+$14.34M to $26.52M.
+Guidance that prices inherent and contingent risk together would read the larger figure.
+
+Adding the cost P80 and the schedule P80 gives $14.46M on the unrounded figures. The P80 of a total
+is usually lower than the sum of the P80s, because the worst cost outcomes and the worst delays do not all land
 in the same simulated futures. The gap is small here because every schedule risk on Tropic Ridge is
 also a cost risk, so the two move largely together. Ridgeline prices the total directly.
 
 Every number behind that table is in the
 **[full technical report](https://tropicridge.cblanalytics.com/report/)**, one click from the
 dashboard: the distributions, the drivers, the critical path and the cross-checks. The dashboard opens on
-the latest reporting month, so its figures sit a little away from these as risks fire and retire. The engine commit
+the latest reporting month, so its figures sit a little away from these as risks retire and mitigations take effect. The engine commit
 the report names is from Ridgeline's private development repository; the public repository carries
 the same engine code.
 
@@ -64,8 +74,8 @@ the contingency for the risks on top of it comes out.
 
 On an engagement it has three kinds of user, all on one engine. The risk owner maintains the Excel
 register, and once I have set it up, an add-in runs the full cost Monte Carlo inside the workbook,
-with no Python on the owner's machine. If all the project needs is a cost QRA and its S-curve, it
-can stop there. If a full QRA/SRA analysis is required, the risk analyst runs the report in Python, which reads the register and the schedule, re-solves the critical path in each of 100,000 iterations, and writes the draft client report. If the project goes ahead, the analyst updates the analysis each month during delivery, and the project team uses the dashboard to track what has fired, what has been retired, where the P80 and the finish date have moved, and what each proposed mitigation would save.
+with nothing to install on the owner's machine. If all the project needs is a cost QRA and its S-curve, it
+can stop there. If a full QRA/SRA analysis is required, the risk analyst runs the report in Python, which reads the register and the schedule, re-solves the critical path in each of 100,000 iterations, and writes the draft client report. If the project goes ahead, the analyst updates the analysis each month during delivery, and the project team uses the dashboard to track which risks have been retired, where the P80 and the finish date have moved, what is driving the finish (the "When we'll finish" page), and what a proposed mitigation would save (a labelled "What if" sandbox). Recording a risk that has actually occurred is not built yet; it is next on the list.
 
 ## Ask the dashboard
 
@@ -79,18 +89,25 @@ remains the source of the certified figures.
 
 ## How it works
 
+The method follows AACE International's recommended practice for integrated cost and schedule
+risk analysis by Monte Carlo on a CPM schedule (57R-09), and the Australian Government's Cost
+Estimation Guidance.
+
 A risk is one event. In each iteration it fires or it does not. Where a risk has both a cost and a
 schedule impact, as 15 of Tropic Ridge's 29 do, one firing drives both, so the cost and the delay
 arrive together.
 
 Delays are applied to the schedule itself, and the network is re-solved in every iteration. A delay
 smaller than an activity's float costs nothing; a delay on the critical path costs every day. On
-Tropic Ridge every risk lands on a critical activity, so here the result equals adding up the
-delays, and the report says so. On a schedule with float, the re-solve is what separates the delay
-that reaches the finish from the delay that float absorbs.
+Tropic Ridge five of the schedule risks sit on activities with float, so about a quarter of the
+injected delay never reaches the finish: a mean of 70 working days against 95 if the delays were
+simply added up. The re-solve is what separates the delay that reaches the finish from the delay
+that float absorbs, and the report shows it risk by risk.
+
+![Tropic Ridge project finish, event risk only, 100,000 iterations. The P80 finish is working day 405.](images/finish_s_curve.png)
 
 The contingency is a single distribution of cost plus dollarised delay, and the same engine runs each
-reporting period, so the dashboard shows the forecast moving as risks fire and retire.
+reporting period, so the dashboard shows the forecast moving as risks retire and mitigations take effect.
 
 ## The owner view
 
@@ -106,15 +123,20 @@ carries the base estimate's own uncertainty, and the P80 finish is working day 4
 event risk alone. The report shows what each driver adds, leave-one-out.
 
 The owner view also gives a joint confidence level, the chance of meeting the budget and the P80
-date together: 33% here. Rank correlation between total cost and finish is 0.44. Event risk on its
+date together: 33% here. That is low by design. The budget tested is the base plus the event-risk
+contingency, $134.34M, while the owner view's cost also carries the base estimate's own uncertainty,
+which that budget does not fund. Rank correlation between total cost and finish is 0.44. Event risk on its
 own correlates much more strongly; what weakens the link is the base estimate, much of which
 (turbine supply in particular) is priced up front and does not grow with the programme. On a
 labour-heavy project with a long build and spend that follows the S-curve, I would expect a
 noticeably stronger link.
 
-Three caveats travel with every schedule figure: risk-to-activity mapping is automatic and has not
-been workshop-validated, one project calendar is used, and delay is costed at a day rate, with only
-the shared drivers linking durations to the base estimate.
+Caveats travel with every figure. Risk-to-activity mapping is automatic and has not been
+workshop-validated. One project calendar is used. Delay is costed at a day rate, with only the
+shared drivers linking durations to the base estimate. The register's risks are drawn independently
+of each other; common causes enter only through the shared drivers. And the synthetic schedule uses
+simple finish-to-start logic with few points where paths merge, so a real programme of the same
+scope would likely show a somewhat later finish.
 
 ## Why you can trust the numbers
 
