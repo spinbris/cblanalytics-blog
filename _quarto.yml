@@ -27,7 +27,7 @@ website:
   
   page-footer:
     center: |
-      © 2025-2026 [SJP Consulting](https://sjpconsulting.com). All rights reserved.<br>
+      [CBL Analytics](https://www.cblanalytics.com), part of [SJP Consulting](https://sjpconsulting.com). © 2025-2026 SJP Consulting. All rights reserved.<br>
       General information only, not financial, engineering or other professional advice. Examples use synthetic data. Provided as is, with no warranty of any kind, and no liability is accepted to the extent permitted by law.
     background: "#0f172a"
 
@@ -48,5 +48,5 @@ execute:
 
 author:
   name: "Steve Parton"
-  url: https://sjpconsulting.com
-  affiliation: "SJP Consulting"
+  url: https://www.cblanalytics.com
+  affiliation: "CBL Analytics"

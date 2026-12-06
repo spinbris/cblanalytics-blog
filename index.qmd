@@ -10,7 +10,7 @@ listing:
 page-layout: full
 ---
 
-Data science, AI development, and financial analytics insights from [SJP Consulting](https://sjpconsulting.com).
+Data science, AI development, and financial analytics insights from [CBL Analytics](https://www.cblanalytics.com), part of [SJP Consulting](https://sjpconsulting.com).
 
 ::: {#blog-listing}
 :::
