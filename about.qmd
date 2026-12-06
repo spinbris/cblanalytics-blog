@@ -13,7 +13,7 @@ This blog covers topics in data science, AI-powered application development, and
 
 ## About the Author
 
-**Steve Parton** is the founder of [SJP Consulting](https://sjpconsulting.com), an Australian-based consultancy specializing in corporate finance and risk analytics.
+**Steve Parton** runs [CBL Analytics](https://www.cblanalytics.com), part of [SJP Consulting](https://sjpconsulting.com), the Australian consultancy he founded, specialising in corporate finance and risk analytics.
 
 - [LinkedIn](https://www.linkedin.com/in/stephen-parton-2737594/)
 - [Email](mailto:stephen.parton@sjpconsulting.com)
