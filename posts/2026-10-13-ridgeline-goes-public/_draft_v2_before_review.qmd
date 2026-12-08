@@ -1,0 +1,134 @@
+---
+title: "Ridgeline: cost and schedule risk for capital projects, open source"
+description: "An open-source tool that prices construction risk: how much contingency to hold, and when you will really finish, at the confidence you choose."
+author: "Steve Parton"
+date: "2026-10-13"
+categories: [Risk Analysis, Monte Carlo, QRA, SRA, Open Source, Claude, Vibe Analytics]
+image: images/hero.png
+draft: true
+---
+
+<!-- DRAFT v2 for Steve to voice. Structure per the agreed outline: the question, a worked example,
+what it is, what makes it different, why you can trust it, try it. Figures are the current
+Tropic Ridge run (engine e36c3e6, seed 42, 100,000 iterations), as published on the dashboard and
+in the full technical report on 14/10/2026. -->
+
+<!-- IMG SLOT: hero - the Tropic Ridge dashboard home page, with its "Full technical report" button -->
+
+*Tropic Ridge Wind Farm is fictional. The method is real.*
+
+Every capital project carries a contingency number, and most of them are a percentage someone felt
+comfortable with. Cost risk is priced in one spreadsheet, schedule risk in another, and the two are
+added together at the end, as if a late crane and its standby costs were unrelated events.
+
+**Ridgeline** answers the question properly: how much contingency to hold for the risks on your
+register, and when you will really finish, at the confidence you choose. It is open source:
+
+- **The code:** [github.com/spinbris/ridgeline](https://github.com/spinbris/ridgeline), MIT licence.
+- **A live example:** [tropicridge.cblanalytics.com](https://tropicridge.cblanalytics.com), the risk
+  dashboard for Tropic Ridge, a synthetic 40 MW wind farm.
+
+## A worked example: Tropic Ridge
+
+Tropic Ridge is a $50M wind farm: $45M EPC plus a $5M grid connection, 35 risks on the register and a
+171-activity construction schedule. Ridgeline runs it 100,000 times. In each run every risk either
+fires or does not, the schedule is re-solved to see what the delays do to the finish date, and the
+cost and the delay are added up together.
+
+<!-- IMG SLOT: the cost contingency S-curve (docs/showcase/figs/wind_cost_s_curve.png) -->
+
+The answer, at P80 (four chances in five that it is enough):
+
+| | P80 | Share of $50M capex |
+|---|---|---|
+| Cost risk | $5.42M | 10.8% |
+| Schedule risk (61 working days of delay, at $35k a day) | $2.13M | 4.3% |
+| **Contingency, cost and schedule together** | **$7.48M** | **15.0%** |
+
+Add the cost P80 and the schedule P80 the usual way and you get $7.55M. The difference is small here,
+but the principle is not: the P80 of a total is not the sum of the P80s, because the bad cost outcomes
+and the bad delays do not all land in the same futures. Ridgeline prices them together, so it does
+not have to guess.
+
+If you want every number behind that table, the
+**[full technical report](https://tropicridge.cblanalytics.com/report/)** is one click from the
+dashboard: the distributions, the drivers, the critical path and the cross-checks.
+
+## What Ridgeline is
+
+Ridgeline does quantitative cost and schedule risk analysis (QRA and SRA) for capital projects. It
+takes three inputs:
+
+- a risk register in Excel;
+- the project schedule as an XER file (Primavera P6's format, which other scheduling tools can
+  also export);
+- the base estimate.
+
+It gives you two numbers that matter: the **event-risk contingency**, at P80 with P90 alongside, and
+the **completion date** at the same confidence. It is not an estimating tool. The base estimate goes
+in; the contingency for the risks on top of it comes out.
+
+There are three ways in, all running on one engine:
+
+1. **The Excel register.** The risk owner maintains it. An xlwings add-in runs the full cost Monte
+   Carlo inside the workbook, with no Python installed. If all you need is a cost QRA and its
+   S-curve, you can stop here.
+2. **The report.** The risk specialist runs it. It reads the register and the schedule, re-solves the
+   critical path in each of 100,000 iterations, and writes the draft client report.
+3. **The dashboard.** The project team uses it during delivery, month by month: what has fired, what
+   has been retired, where the P80 and the finish date have moved, and what each proposed mitigation
+   would save.
+
+## What makes it different
+
+- **One event, one draw.** A risk is one event. In each iteration it fires or it does not, and when
+  it fires it costs money and time together, the way a crane failure or a late approval actually
+  does.
+- **The real critical path.** Delays are applied to the schedule itself and the network is re-solved
+  every time, so a delay on an activity with float costs nothing and a delay on the critical path
+  costs every day. No spreadsheet add-up.
+- **Cost and schedule in one answer.** The contingency is one distribution of cost plus delay, not
+  two P80s stapled together.
+- **Monthly, not once.** The same engine runs each reporting period, so the dashboard shows the
+  forecast moving as risks fire and retire.
+
+## Why you can trust the numbers
+
+- **Two independent projects.** A wind farm and a highway upgrade, each with its own register and
+  schedule, run through every surface.
+- **Excel and Python agree.** The in-workbook run and the Python engine give the same P80, to the last
+  digit.
+- **Numbers that cannot drift.** Every headline number (P50, P80, P90, mean) is locked to reference
+  values. One moves only when a method change is approved, and the reason is written down.
+- **One run, everywhere.** The report, the dashboard and every chart and figure in the showcase come
+  from one recorded run, and the build fails if any of them drifts from it.
+- **Reproducible from the instructions.** A fresh session following the written playbook from
+  scratch reproduces every number exactly.
+- **Clean to publish.** The code began on a real engagement, so a scanner checks every public file for
+  client names, paths and figures before anything ships.
+
+## How it was built
+
+With Claude Code, with me as Director, using the four-hats approach from an
+[earlier post](../2026-06-12-four-hats-harder-rails/index.qmd): Claude plans, builds and reviews, the
+review is always a fresh session that did not write the code, and every change that moves a number
+needs my sign-off.
+
+## Try it
+
+I am looking for the first person who did not build it to give it a go. If you work in construction
+or project risk, clone it, run the Tropic Ridge example, and point it at a synthetic project of your
+own. If anything is unclear, [open an issue](https://github.com/spinbris/ridgeline/issues). That is
+exactly the feedback I want.
+
+What's next:
+
+- Use it on the next real bid.
+- Round out the monthly cycle, and the schedule formats beyond the ones tested so far.
+
+<!-- Optional one-liner, if you want to acknowledge August: -->
+*An earlier version of this analysis featured in an
+[August post](../2026-08-06-tropic-ridge-qra-sra/index.qmd). The method has moved on since, and the
+figures here are current.*
+
+*Ridgeline is a CBL Analytics product, built with Claude Code. It contains no client data.*

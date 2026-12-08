@@ -1,0 +1,125 @@
+---
+title: "Ridgeline goes public"
+description: "The construction risk platform from the Tropic Ridge posts is now an open-source product: what it is, how it was proven, and the one test it has not had."
+author: "Steve Parton"
+date: "2026-10-13"
+categories: [Risk Analysis, Monte Carlo, QRA, SRA, Open Source, Claude, Vibe Analytics]
+image: images/hero.png
+draft: true
+---
+
+<!-- IMG SLOT: hero - the Tropic Ridge dashboard home page in production -->
+
+*Tropic Ridge Wind Farm is still fictional. The method is still real.*
+
+In August I wrote about [pricing construction risk](../2026-08-06-tropic-ridge-qra-sra/index.qmd): a
+cost and schedule risk analysis of a wind farm that does not exist, built in Excel and Python with
+Claude. At the time I said the tool was not an app. It was a way of doing the analysis.
+
+Two months on it has a name, a specification, nearly five thousand automated tests, and as of today a
+public home:
+
+- **The code:** [github.com/spinbris/ridgeline](https://github.com/spinbris/ridgeline), MIT licence.
+- **The showcase app:** [tropicridge.cblanalytics.com](https://tropicridge.cblanalytics.com), Tropic Ridge's
+  monthly risk dashboard.
+
+This post covers what Ridgeline is, how I convinced myself it works, and the one test it has not had.
+
+## What Ridgeline is
+
+Ridgeline does Quantitative Risk Analysis (QRA) and Schedule Risk Analysis (SRA) for capital projects. It takes three inputs:
+- a risk register in Excel;
+- the project schedule (a Primavera P6 export or equivalent);
+- the base estimate.
+
+It produces two numbers that matter:
+- the **event-risk contingency**, at P80 with P90 alongside;
+- the **completion date** at the same confidence.
+
+It is not an estimating tool. The base estimate goes in; the contingency for the risks on top of it is
+what comes out.
+
+There are three ways in, all running on the one engine:
+
+1. **The Excel register.** The risk owner maintains it. With an xlwings add-in it runs the full cost
+   Monte Carlo inside the workbook, with no Python installed. If all you need is a cost QRA and its
+   S-curve, you can stop here.
+2. **The deliverable.** The risk specialist runs it. It reads the register and the schedule, re-solves
+   the critical path in every one of 100,000 iterations, and writes the client report as a draft.
+3. **The dashboard.** The project team uses it during construction, month by month: what has fired,
+   what has been retired, and where the P80 and the finish date have moved. Allowance is made for mitigations 
+
+## What changed since August
+
+The main change since August:
+
+**One fire draw per risk.** In August each risk had two separate chances of firing in each iteration:
+one for its cost impact (QRA) and one for its delay (SRA). That has been refined so the one distribution sampling  
+is one event, like a crane failure or a late approval. When it happens it costs money and time *together*. 
+Now each risk fires once per iteration, and the cost and schedule sides both take that one draw.
+
+
+## How I convinced myself it works
+
+This was the expensive part. Several stages, each trying to break something.
+
+**A third project.** Tropic Ridge was the project everything had been built around, so it proved very
+little. I set up a second synthetic project, a road job with its own register and schedule, and ran it
+through all three surfaces. After some additional adjustments, the In-Excel version and the headless (Python) version 
+agreed on the P80 **to the last digit**. 
+
+**A playbook, and a session that had never seen it.** I wrote the whole engagement as a step-by-step
+playbook. Then a fresh Claude session, on a fresh copy of the code, followed it from nothing.
+- Engagement setup took **44 minutes**.
+- Every number the playbook asserts came out **exactly**.
+- It raised **16 findings**: steps that were unclear, out of order or missing. I ruled on all 16 the
+  next day. Eleven went into the playbook.
+
+**Then I walked it myself.** It raised **27 more findings**, mostly about the order of steps and terms
+that were never defined. At the register step, six of the nine questions I would have asked had
+already been answered by the earlier fixes.
+
+## The test it has not had
+
+The obvious test is someone who did not build it, picking it up cold and using it. That has not
+happened, because there is no one else available yet.
+
+I want to be plain about why that matters. I have read every test project, every reference number and
+most of the code. When the documentation worked for me, all that showed was that it did not contradict
+someone who already knew the answers. The fresh Claude session is the closest substitute, and it is a
+real one, but it is not a new user.
+
+So that gap is recorded as open in the project's own roadmap, rather than quietly closed. If you pick
+Ridgeline up and something is unclear, that is exactly the finding I am missing. Open an issue.
+
+## Keeping it honest
+
+The guardrails are the part I would keep even if I threw away the rest.
+
+- **Reference numbers that cannot drift.** Each test project has blessed headline numbers: P50, P80,
+  P90 and mean. The tests demand they match exactly. A number moves only when I approve a method
+  change and it is re-blessed with the reason. A failing reference test is an alarm, not something to
+  tweak until it goes green.
+- **A gate on what goes public.** The code started life on a real engagement, so a scanner checks
+  every file for client names, paths and figures before anything ships. Today's public copy is one
+  fresh commit, 668 files, with zero hits. It was rebuilt on a clean machine before it was pushed, and
+  its reference numbers passed there too.
+- **Four hats.** As in my [earlier post](../2026-06-12-four-hats-harder-rails/index.qmd), I am the
+  Director. Claude plans, builds and reviews, and the review is always a fresh session that did not
+  write the code.
+- **A short gate and a long one.** Every change runs about 44 key tests in about four minutes before it
+  can merge. The full suite of roughly 4,800 runs weekly on a Mac in my office.
+
+That last one is recent. For a while we were running the full suite before every merge, and I noticed
+we were spending more time testing than building. The fix was to decide which tests guard the numbers
+and run those every time, and to run the rest on a schedule. Process should be proportionate too.
+
+## What's next
+
+- Use it on the next real bid.
+- Find the stranger. If you analyse construction risk and want to try it on a synthetic project,
+  get in touch.
+- Close the remaining gaps from the walkthroughs, the monthly cycle in particular.
+
+*Ridgeline is a CBL Analytics product. It was built with Claude Code, with me as Director, and it
+contains no client data.*

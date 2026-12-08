@@ -1,0 +1,78 @@
+---
+title: "Analysts don't build spreadsheets any more"
+description: "The spreadsheet stays. Hand-building it doesn't. How I now build financial models with my own judgement, Python, Excel and AI working together, and who checks the numbers."
+author: "Steve Parton"
+date: "2026-12-08"
+categories: [Financial Modelling, DCF, Project Finance, Claude, Vibe Analytics, Model Risk]
+image: images/hero.png
+draft: true
+---
+
+<!-- DRAFT 01/12/2026 for Steve's edit. Date is a placeholder. [STEVE] marks spots for your own words. -->
+<!-- IMG SLOT: hero (house theme, new variant for this post) -->
+
+Software engineers have largely stopped typing code. They decide what the software should do, AI writes it, and they review, test and sign it off. Financial modelling is going the same way. Analysts are going to stop hand-building spreadsheets. I already have, and I am sure many others have as well. My approach is to use a mix of AI, Excel, Python and various reporting and analytical tools, but there are many other options.
+
+This blog is mostly talking about the 3-statement W-o-L financial model, I although it really applies to all excel-style modelling. I have recently used similar approaches on corporate research analytics, construction risk (QRA/SRA) analytics and IFRS 16 Leasing analytics. In each case, the spreadsheet itself stays. Stakeholders (and auditors) still want to open a cell and see how a number was built. Also, Excel is actually a pretty good unified front end for the whole process, which finance professionals are well used to.  
+
+I have been working this way for about a year. I am a finance person, not a programmer, and I have not written a line of the Python code by hand. My job is planning what the model should do, what method it uses, whether the answers make sense. AI (Claude in my case) then creates a specification/brief which I approve generally after a bit of discussion with Claude. Claude then does the coding in Python or Excel (or both) as required unde a process with preset gates, including independent review. I am still officially the human-in-the-loop, so not fully automated.
+
+With financial modelling assignments. I always build 2 excel models for each assignment as an extra layer of protection against errors. Now, we still have 2 independent financial models (both built by Claude):
+ - Python app driven by function specific Python modules (re-usable across projects)which is surfaced as a web dashboard as well as via reports (html, docx, pdf)  with all the additional advanced analytical functionality Python can provide
+ - Excel spreadsheet exactly as per normal, all formula driven from input assumptions with all the checks and balances normally built into such a model. but independent except for the original model spec (ie asset type other key structural elements). 
+
+They are controlled by a comprehensive change control and reconciliation process in Python, so fully deterministic.
+
+The whole prcocess is controlled from the Excel spreadsheet, it being the primary interface for both components, so the analyst can work in Excel as they always have. The spreasdsheet can also be worked on as if it was a normal spreadsheet. It does not have to be 'reconnected' to the Python engine, although it is a much stronger tool if it is.
+
+ 
+
+## Where the model is now
+
+In July I wrote about [a model you can regenerate](../2026-07-31-a-model-you-can-regenerate/): a project finance model generated from one config file, with Excel in front and a Python engine behind. Press the button twice and you get two identical workbooks. Since then it has moved on in three ways that matter to anyone who would use it.
+
+It is no longer only a renewables model. The shared spine (timing, escalation, capex, debt, tax, equity, cash flow, valuation) now carries three certified asset types: wind, solar and a toll road. The toll road tested the idea that most of a model is the same model. Its engine room runs on traffic instead of generation, and it shares the same debt, tax and valuation spine.
+
+To be clear about the limits: the approach is proven on those three types and nowhere else yet. The next step, under way now, is to read an existing spreadsheet model and draft a spec from it, so a new kind of project can start from the model a client already has instead of from a blank page. The design is built to scale that way. Each new type still has to pass the same certification before it builds. 
+
+An analyst can run it without touching code. A project is a folder with seven double-click actions: start a project, check it, apply changes, run analytics, make the report, update everything, and show what is still owed. Edit the blue cells in the workbook, save, and run Apply changes. The tool lists each changed assumption with its old and new value and does nothing until you say yes. Then it regenerates the model, re-runs the checks and keeps the previous version.
+
+The report writes its words around the numbers without retyping them. The analyst's commentary lives in its own file and refers to figures by name, so when the model changes the report updates and the words still match. A reference to a figure that does not exist stops the report instead of printing a gap.
+
+<!-- IMG SLOT: the project folder with its seven launchers, or the Check summary (PASS/ATTENTION, one line per leg) -->
+<!-- IMG SLOT: report page showing commentary next to engine figures, with the "Prepared DD/MM/YYYY HH:MM, model version" line -->
+
+## So who checks the numbers?
+
+There exist a number of lines of defence for other potential error types:
+
+- built-in checks in each model:
+    - Python code which generates the Python app has many built in tests.
+    - Excel model has a full range of checks and balances for accuracy and reasonableness.
+- Reconciliation between the two models, which is fully automated and deterministic. Analyst only makes changes in the original config file (containing key definiition and structural elements) and the resulting constructed spreadsheet. Any changes made are identified by the Python code and controlled to Python app via:
+    - structural changes, via an authorised change control process (as Python app is considered sole source of truth)
+    - assumption value changes  (excel model considered sole source of truth) via simple analyst sign offand the two models are regenerated from that. The reconciliation is run on every change, and it fails closed: if a step does not run, it shows as NOT RUN, never as a pass.
+If the method is wrong to begin with, the Excel model and the Python engine will agree with each other and both be wrong. That was always the case. A hand-built spreadsheet with the wrong method is just as wrong, and it usually has formula errors layered on top. Model risk did not arrive with AI. A model review can of course be run to provide additional assurance, of course.
+
+There exist a number of lines of defence for other potential error types:
+It is written down in one config file and in code that can be read and tested, instead of being spread across forty tabs of formulas. I think of the checking as three lines of defence, which will be familiar to anyone in a regulated business.
+
+The first line is the engine's own checks. The workbook and the engine are reconciled line by line over the life of the project, and the check fails closed: a step that did not run shows as NOT RUN, never as a pass. Every workbook carries a stamp saying which version of the spec built it and whether any input has moved since. Every report carries the time it was made and the model version it came from.
+
+The second line is independent review. A reviewer who did not build the model looks at the method and the results. That includes a fresh AI review on every significant change, and I find it useful: on another of my projects a cold AI review found the numbers held to the cent but turned up gaps in the controls around them, which I then fixed. AI review is still only one more line of protection. An AI reviewer can share the builder's blind spots, so it sits alongside checks against outside references and human review where the stakes call for it.
+
+The third line is me. I choose the method, I review the outputs against what I know of how projects behave, and nothing goes to a client until I have signed it. The AI decides no numbers. By the time a model is produced, it is no longer in the room.
+
+[STEVE: optional line on how this compares with model review in your past roles.]
+
+## What this means for the analyst
+
+The long dead stretch at the start of a big model, all that plumbing before the three statements first balance, is mostly gone. The analyst starts on the real job on day one: questioning the assumptions, testing the structure against the deal, and explaining what the numbers mean.
+
+The skills shift with it. Knowing how to build an `INDEX`/`MATCH` across fifty sheets matters less. Knowing what a model should do, how to specify it, how to test it and when not to believe it matters more. Those were always the senior skills. Now they are most of the job.
+
+The model is the tool. The analysis is the work, and that is what CBL Analytics offers: building and running models this way for a project or a transaction, reviewing an existing model, or setting a team up to work this way and supporting them while they do.
+
+Next: the same method applied to construction risk, in a short video walk-through of the [Tropic Ridge](https://tropicridge.cblanalytics.com) risk dashboard.
+
+*Tropic Ridge and the other example projects are synthetic. Everything here is for analytical and illustrative purposes only, not investment advice.*

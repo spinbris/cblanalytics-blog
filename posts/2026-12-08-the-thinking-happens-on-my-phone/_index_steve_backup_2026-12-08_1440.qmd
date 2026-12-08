@@ -1,0 +1,53 @@
+---
+title: "The thinking happens on my phone"
+description: "Most of my analytical work now starts as a conversation with Claude on my phone, while I am out and about. The builds are more robust than they used to be, and here is why I trust them."
+author: "Steve Parton, with Claude's assistance"
+date: "2026-12-08"
+categories: [Claude, Vibe Analytics, Model Risk, Corporate Research, Financial Modelling]
+image: images/hero.png
+draft: true
+---
+
+Last weekend I checked GitHub and found 45 pull requests merged across three of my projects, with 83 commits behind them. Add the Monday and it was 62 pull requests and 115 commits in three days. Most of that was set going from my phone, while I was out and about. I am a finance person, not a software engineer, and I have not written a line of that code by hand, so I was surprised I was so 'active' on GitHub.
+
+I have decades of finance experience using mostly Excel as the tool of choice for analytics, supported by SQL, VBA, Power BI, R and so on. For the last year I have been using Claude to do the analytics using mostly the same tools that I used, although Claude seems to prefer Python over R. Claude has done all the coding and has rapidly evolved and improved, but until more recently I was still very much tied to my laptop.
+
+In June, Boris Cherny, who created Claude Code at Anthropic, said in a [conversation marking a year since its release](https://x.com/bcherny/status/2064034799711588805) that he now does most of his coding from his phone. I remember thinking that was a developer's party trick, and that he was probably using tools the rest of us would only get later. Six months on, I am doing much the same thing with my analytical work. I did not plan it that way, and I am certainly no Boris Cherny.
+
+## What the weekend actually produced
+
+The 62 pull requests were real work. Over those three days the [Corporate Research](https://cblanalytics.com/projects/corporate-research) pages gained a reading room: a shelf of reports, a "what would you have to believe?" view of each valuation, a source note behind every figure, a page to request a company, a side-by-side comparison, and an Ask box that answers questions from the published report's checked data, held in stored JSON files, plus a few market inputs, each with its source. Reports for BHP, Microsoft, Meta and Oracle went live, and two changes to the valuation method (a floor on terminal reinvestment, and capital spending easing back to a steady level after the AI build-out) were briefed, signed off, built, tested and applied to every report they affected. The reports are for research and learning, not investment advice, but it was still real work.
+
+None of that went live without me. Each change started with a written brief I approved, and each pull request merged on my authorisation, which may have left me still a little too much 'in the loop'.
+
+## How a day works now
+
+I use the Claude app with a project for each body of work. Inside a project, each piece of work gets its own thread: "Run Microsoft and Meta reports", "Fix terminal capex method", "Add BHP as Australian example". A coordinating Claude keeps track of the threads and tells me what is waiting on me. That is how the Claude app's projects work, not something I built, and it works well. I have the Claude app on my Windows laptop, my Mac mini, my iPad and my Android phone, and the projects and threads can be reached from all of them. The threads run in Claude's cloud, the code and the report builds live on GitHub, and a synced Obsidian vault shares documents between machines.
+
+So during the day I talk to Claude (I actually type, although I know I could just talk). Waiting for a coffee, I read a draft brief and reply with what I want changed. On a walk I ask why Oracle's valuation is so far below its share price, and get the answer with the filing it came from. When a run needs an input, such as the tax rate to use for Meta, a card turns up with the options and a recommendation, and I tap one.
+
+As mentioned, the work itself runs in the cloud. The reports are built by GitHub workflows, not on my own machines, so nothing depends on whether my PC is switched on. From this week I am travelling for a few weeks with only a phone and an iPad, and the work can carry on, but will probably switch to questions such as 'What are the best sights around here?' (most of which my Vercel-hosted travel app, which Claude helped me build, already covers).
+
+What I don't do on the phone is review spreadsheets and apps. For that I go back to the monitor: open the workbook, read the report as a client would, click through the site. The thinking is easier on the phone. Away from the desk I ask better questions, and I am less tempted to fiddle. The checking is easier at the desk.
+
+## Why it is more robust than it used to be
+
+This is the part that matters. Speed is no use to a finance person if the numbers cannot be trusted, and the auditor's question comes first: who checks the numbers?
+
+The answer is a mix of tools, each doing what it is good at. Claude wrote the code, and the code makes the numbers. On the corporate research work, every figure comes from Python reading the SEC filings, keyed to the filing it came from, and the balance sheet has to tie out or the run stops. The Monte Carlo valuation is seeded, so the same inputs give exactly the same answer every time, and each run writes a record of what went in, with a hash of the inputs.
+
+Claude writes the words in the draft report, in fixed slots, and cannot type a number. Figures are filled in by a script, and a checker refuses the report if the prose does not match the data. On the financial modelling work, Python is the core and Excel is the interface and the check: the analyst works in the workbook as always, and a reconciliation compares the Excel model and the Python engine line by line. I wrote about that in [Analysts don't build spreadsheets any more](../2026-12-04-analysts-dont-build-spreadsheets/). Claude writes both the Python and the Excel formulas.
+
+Then there is independent review. Before anything significant merges, a fresh Claude session that did not build the change reviews it cold, as a model validator would. On the comparison Ask box it took three of those reviews before I let it go live. The reviewer can share the builder's blind spots, so it is one more line of protection. The last line is me: I choose the method, I approve the inputs, and nothing is published until I say "finish".
+
+A year ago I would not have trusted a build that came together this quickly. What changed is that the controls are now in the code, where they run every time, instead of in a checklist someone has to remember.
+
+## What I bring to it
+
+I still bring what I always have to a modelling job: knowing what analyses to do (what question do we want to address), what the analysis should do to address the question, which method fits, and when a number does not look right. When Microsoft came out at less than half its share price, the question was whether the method was treating a once-in-a-generation capital spending spike as permanent. That is a finance/user question, and it is the kind of question that comes to me more easily on a walk than at a desk. The answer became a signed brief and a method change that applies to every company.
+
+The tools will keep moving. In [Retire the tool, keep the method](../2026-11-12-retire-the-tool-keep-the-method/) I said I expected to be comparing then to now again in six months. It took less than a month.
+
+The published reports are on the [Corporate Research page](https://cblanalytics.com/projects/corporate-research). The model is the tool. The analysis is the work.
+
+*The commit and pull request counts are from my GitHub repositories for 05/12/2026 to 07/12/2026 (Brisbane time). The research reports are research assistance only, not investment advice.*

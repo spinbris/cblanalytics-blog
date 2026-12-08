@@ -1,0 +1,99 @@
+---
+title: "Is AI paying for itself? What the filings show"
+description: "There is plenty of talk about circular financing in AI. I read the SEC filings of the main players to see how much of it is on the record, where the money actually comes from, and who carries the risk."
+author: "Steve Parton and Claude"
+date: "2026-12-08"
+categories: [Corporate Research, SEC Filings, AI, Credit Risk, Vibe Analytics]
+image: images/hero.png
+draft: true
+---
+
+<!-- DRAFT 06/12/2026. Every figure below is from a filing listed at the end, unless marked as press. [STEVE] marks a slot for your own view. [NVDA 10-Q] marks figures to refresh when NVIDIA's Q3 10-Q is filed (due about 10/12). -->
+
+There has been a lot of talk lately about circular financing in AI. NVIDIA invests in an AI lab, the lab buys cloud capacity, the cloud buys NVIDIA chips, and the money goes round again. The question I wanted answered was simple: is this visible in the companies' own filings, or is it all off balance sheet?
+
+So I read them. Not press reports, not someone else's chart: the latest 10-Ks and 10-Qs of NVIDIA, Broadcom, AMD, Microsoft, Amazon, Alphabet, Meta, Oracle and CoreWeave, a handful of data-centre landlords, and Anthropic's IPO prospectus. I used the same tools I built for my [Corporate Research](https://www.cblanalytics.com/projects/corporate-research) work: the figures come straight from SEC data and filing text, keyed to the filing they came from.
+
+The short answer is that most of it is on the record. It just isn't on the face of the balance sheet. It sits in the notes: guarantees, leases that haven't started yet, purchase commitments, related-party revenue and investments in customers.
+
+![The AI money loop, from the filings. Solid blue links are stated in a filing. Pink dashed links come from press reports or are inferred, and are not confirmed by a filing.](images/hero.png)
+
+## What the filings show
+
+The loop is real, and the companies disclose it, if you read far enough.
+
+- **NVIDIA** has guaranteed $105B of lease payments for a 20-year data-centre development in Ohio being built for OpenAI, has committed to rent back $36B of capacity from AI cloud companies that buy its hardware, and holds $99B of equity investments with $25B more committed. Its supply commitments rose from $119B to $279B in a single quarter. We will update once new delayed 10-Q is available.<!-- [NVDA 10-Q] refresh all four -->
+- **Microsoft** owns about 24% of OpenAI and booked $10.0B of revenue from OpenAI in the September quarter.
+- **Amazon** carries its Anthropic stake at $92.5B of preferred shares plus notes valued at $146.2B, booked a $62.9B revaluation gain in nine months, and has put $50B into OpenAI.
+- **Anthropic's prospectus** shows $900.9B of committed spending, including at least $121.3B with Google, $110.0B with Amazon and $47.2B with Microsoft. Google, Amazon and Broadcom have each agreed to lend it money.
+- **Broadcom** has backstopped $29B of a customer's rack leases, and **Alphabet** has $48.0B of credit backstops. Alphabet also backs leases at two of the landlords converting bitcoin mines into AI data centres.
+- **Meta** has $355.7B of data-centre and energy leases that have been signed but not yet started, up from $103.8B at the end of 2025. That is total rent over terms of up to 30 years, starting in stages to 2036, not the cost of the buildings. On top of that are joint ventures where it could lose up to $68.4B.
+
+None of this is hidden. But you will not find it by looking at debt on the balance sheet, which is where most commentary starts.
+
+Meta is not unusual. Every big buyer has signed data-centre leases that have not started yet, and so they are not on the balance sheet. When each lease starts it becomes a lease liability, much like debt. The better measure is the size against each company's operating cash flow (US$B, gross future rent, latest filings):
+
+| | Leases not yet started | Operating cash, last 12 months | Times operating cash |
+|---|---:|---:|---:|
+| Microsoft | 364.6 | 195.9 | 1.9x |
+| Meta | 355.7 | 133.1 | 2.7x |
+| Oracle | 288 | 46.9 | 6.1x |
+| Amazon | 164.9 | 168.3 | 1.0x |
+| Alphabet | 130.5 | 179.6 | 0.7x |
+| CoreWeave | 47.4 | 7.2 | 6.6x |
+
+That is roughly $1.4 trillion of future rent across six companies. Oracle stands out: $288B of 15 to 19 year leases, all starting by its 2029 financial year, against $47B of operating cash, and a backlog that leans on one large customer it does not name.
+
+## Net it out and it gets simpler
+
+Most of what has been published on this, and there is a fair bit, stacks up the deals company by company. Add up every arrow and the numbers look alarming, but a lot of them are the same dollar counted twice. When NVIDIA invests in a lab that spends the money on NVIDIA chips, the sector as a whole has not gained or lost anything. The cash has just changed pockets.
+
+So I treated the nine largest companies as one group and looked at their cash flow statements for the last twelve months (US$B):
+
+| | US$B |
+|---|---:|
+| Cash from operations | 915 |
+| Capital expenditure | −729 |
+| **Free cash flow** | **186** |
+| of which chip suppliers | ~173 |
+| of which cloud and compute buyers | ~13 |
+| New debt raised | ~409 |
+| of which buyers | ~370 |
+
+That is the helicopter view. The buyers' operating cash roughly covers their capital spending and nothing more. Everything else, including their investments in the labs, is being paid for with new debt. The surplus is piling up at the chip makers, who are handing much of it back to their own shareholders.
+
+## What the risks actually are
+
+Each company lists its own risk factors, but read across the group four stand out. In my order of importance:
+
+1. **Compute gets cheap faster than the debt runs off.** Smaller, more efficient models, custom chips (Google's TPUs, Amazon's Trainium, Broadcom's designs) and each new NVIDIA generation all push down the price of a GPU-hour. The leases and loans were priced on today's rates and run for years. If prices fall faster than expected, the GPUs securing the most leveraged loans lose value first, and the depreciation lives the hyperscalers use for servers start to look generous.
+2. **Too much stock at the suppliers.** NVIDIA's inventory rose from $21.4B to $31.6B in six months, with raw materials almost tripling, and its supply commitments went from $119B to $279B in one quarter. That is a bet on demand continuing. A pause in orders or a fast product transition turns it into write-downs. NVIDIA already took $1.6B of inventory provisions in the first half. Its next 10-Q is late, with material weaknesses in internal controls disclosed, so this is the one to read when it lands. <!-- [NVDA 10-Q] refresh inventory and commitments -->
+3. **The customers at the end of the chain.** Anthropic earned $33.2B of revenue in nine months and has $900.9B of committed spending. Oracle and CoreWeave depend on a few large customers. If the labs' revenue does not grow into their commitments, every layer above them is exposed.
+4. **Build and power delays.** Leases only start when the data centre is handed over, and power is the scarce input. The filings already show slippage: IREN is reworking its Microsoft deployment to a Microsoft-requested design change with delivery dates under discussion, and CoreWeave's loans have repayment triggers for sites that miss delivery dates.
+
+## Who carries the risk
+
+The big tech balance sheets are not the weak point. Amazon's long-term debt rose from $68.8B to $180.9B (face value) in nine months, but it can carry it. The risk sits further down, in three places.
+
+**The landlords and neoclouds.** CoreWeave's two largest customers account for 30% and 24% of revenue. Its project debt sits in separate companies and is secured on $22.2B of assets, mostly GPUs. The smaller landlords converting bitcoin mines into AI data centres are funded the same way. The filings name JPMorgan, MUFG, Morgan Stanley, Goldman Sachs, Magnetar and Blue Owl among the lenders. This is where AI meets the private credit boom that the BIS and others have been writing about.
+
+**The guarantors.** NVIDIA, Google and Broadcom have backstopped some of that debt. If a weak tenant fails, the loss comes back round to the suppliers, which is the circular part.
+
+**Timing.** The layers age at different speeds. GPUs are useful for three to six years. The buildings, power connections and cooling last 15 to 30. The leases run 15 to 30 years at fixed rent. If compute prices fall, through more efficient models, cheaper custom chips or simply the next NVIDIA generation, the first thing to lose value is the collateral behind the most leveraged loans.
+
+I do  not know whether this is a bubble or a valid build out of the next generation of computing. But it the filings do show the loop is real, but also that the major risks are with the debt held in the private credit layer, not on the big tech balance sheets.
+
+## What I'd watch
+
+- NVIDIA's guarantees, supply commitments and inventory, quarter by quarter. It will be interesting to see what is in the delayed 10-Q for this as well as all the other likely new disclosures! <!-- [NVDA 10-Q] add the latest movement -->
+- Leases signed but not yet started at Meta, Microsoft, Oracle and Amazon, against what they actually spend.
+- Customer concentration and secured debt at CoreWeave and the landlords.
+- Revaluation gains on AI stakes in Amazon's and Alphabet's profits, which are paper gains rather than cash.
+
+The model is the tool. The analysis is the work. This piece took a couple of days of reading and checking, with every figure tied back to the filing it came from. That is the kind of work CBL Analytics does: [corporate research](https://www.cblanalytics.com/projects/corporate-research) from primary sources, for anyone who would rather check the filings than repeat the headlines.
+
+## Sources
+
+All figures are from the latest SEC filings as at 06/12/2026: NVIDIA 10-Q (0001045810-26-000075), Microsoft 10-Q (0001193125-26-436133), Amazon 10-Q (0001018724-26-000040), Alphabet 10-Q (0001652044-26-000084), Meta 10-Q (0001628280-26-066773), Oracle 10-Q (0001193125-26-389274), Broadcom 10-Q (0001730168-26-000080), AMD 10-Q (0000002488-26-000191), CoreWeave 10-Q (0001769628-26-000465), Anthropic S-1/A (0001628280-26-074338), and the latest 10-Qs of Core Scientific, Cipher, TeraWulf, Applied Digital, IREN and Galaxy. Twelve-month figures are the last full year plus the latest year-to-date, less the same period a year earlier. Links shown pink on the map are from press reports and are not confirmed by a filing.
+
+*Research and illustration only, NOT investment advice.*
