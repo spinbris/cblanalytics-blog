@@ -5,12 +5,12 @@ author: "Steve Parton, with Claude's assistance"
 date: "2026-12-08"
 categories: [Claude, Vibe Analytics, Model Risk, Corporate Research, Financial Modelling]
 image: images/hero.png
-draft: true
+draft: false
 ---
 
 Last weekend I checked GitHub and found 45 pull requests merged across three of my projects, with 83 commits behind them. Add the Monday and it was 62 pull requests and 115 commits in three days. Most of that was set going from my phone, while I was out and about. I am a finance person, not a software engineer, and I have not written a line of that code by hand, so I was surprised I was so 'active' on GitHub.
 
-I have decades of finance experience using mostly Excel as the tool of choice for analytics, supported by SQL, VBA, Power BI, R and so on. For the last year I have been using Claude to do the analytics using mostly the same tools that I used, although Claude seems to prefer Python over R. Claude has done all the coding and has rapidly evolved and improved, but until more recently I was still very much tied to my laptop.
+I have decades of finance experience using mostly Excel as the tool of choice for analytics, supported by SQL, VBA, Power BI, R and so on. For the last year I have been using Claude to do the analytics using mostly the same tools that I used, although Claude seems to prefer Python over R. Claude has done all the coding and has rapidly evolved and improved, but until recently I was still very much tied to my laptop.
 
 In June, Boris Cherny, who created Claude Code at Anthropic, said in a [conversation marking a year since its release](https://x.com/bcherny/status/2064034799711588805) that he now does most of his coding from his phone. I remember thinking that was a developer's party trick, and that he was probably using tools the rest of us would only get later. Six months on, I am doing much the same thing with my analytical work. I did not plan it that way, and I am certainly no Boris Cherny.
 
@@ -26,7 +26,7 @@ I use the Claude app with a project for each body of work. Inside a project, eac
 
 So during the day I talk to Claude (I actually type, although I know I could just talk). Waiting for a coffee, I read a draft brief and reply with what I want changed. On a walk I ask why Oracle's valuation is so far below its share price, and get the answer with the filing it came from. When a run needs an input, such as the tax rate to use for Meta, a card turns up with the options and a recommendation, and I tap one.
 
-As mentioned, the work itself runs in the cloud. The reports are built by GitHub workflows, not on my own machines, so nothing depends on whether my PC is switched on. From this week I am travelling for a few weeks with only a phone and an iPad, and the work can carry on, but will probably switch to questions such as 'What are the best sights around here?' (most of which my Vercel-hosted travel app, which Claude helped me build, already covers).
+As mentioned, the work itself runs in the cloud. The reports are built by GitHub workflows, not on my own machines, so nothing depends on whether my PC is switched on. From this week I am travelling for a few weeks with only a phone and an iPad, and the work can carry on, though my questions will probably switch to things like 'What are the best sights around here?' (most of which my Vercel-hosted travel app, which Claude helped me build, already covers).
 
 What I don't do on the phone is review spreadsheets and apps. For that I go back to the monitor: open the workbook, read the report as a client would, click through the site. The thinking is easier on the phone. Away from the desk I ask better questions, and I am less tempted to fiddle. The checking is easier at the desk.
 
