@@ -29,8 +29,6 @@ git push
 ```
 
 ## Active Projects
-- `brigalow_mc` — Rob Project (Brigalow mulga clearing analysis)
-- `brigalow_active_management` — Rob Project (active management methodology)
 - `cblanalytics-blog` — this repo, Quarto blog at cblanalytics.com
 - `sjpconsulting` — SJP Consulting website
 
